@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Midnight Surprise ❤️</title>
+<meta name="claude:search" content="A romantic New Year 2027 greeting page. Open an envelope, read a typed love letter, watch a countdown with fireworks and send a kiss. Midnight style with gold and rose colors and soft music.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--night:#000;--wine:#4a0a22;--gold:#f0cb7a;--rose:#ff7fa5;--cream:#fff3e2;--ink:#4a1426}
+*{box-sizing:inherit;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 110%,var(--wine),#1a0310 45%,var(--night) 80%);color:var(--cream);font-family:"Cormorant Garamond",Georgia,serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+section{position:relative;height:100%;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:24px;padding:56px 22px 28px;text-align:center;overflow-y:auto}
+section.on{display:flex;animation:in 1.2s ease both}
+@keyframes in{from{opacity:0;transform:scale(.96)}}
+h1,h2{font-weight:600;line-height:1.25;text-wrap:balance;max-width:16em;text-shadow:0 0 24px #000}
+h1{font-size:clamp(1.9rem,8vw,3.2rem)}
+h2{font-size:clamp(2.2rem,11vw,4.4rem);color:var(--gold);font-family:"Dancing Script",cursive}
+button{font:600 1.25rem "Cormorant Garamond",Georgia,serif;color:#2a0512;background:linear-gradient(120deg,var(--gold),var(--rose));border:0;border-radius:99px;padding:14px 30px;cursor:pointer;box-shadow:0 0 28px #ff7fa588;animation:glow 2s ease-in-out infinite alternate;flex:none}
+@keyframes glow{to{box-shadow:0 0 46px #f0cb7acc}}
+button:focus-visible{outline:3px solid var(--cream);outline-offset:4px}
+#music{position:fixed;z-index:5;right:14px;top:calc(12px + env(safe-area-inset-top,0px));font-size:1rem;padding:8px 14px;animation:none}
+.env{position:relative;width:min(290px,80vw);height:190px;background:#7a1638;border-radius:8px;margin-top:80px;flex:none;box-shadow:0 20px 60px #000}
+.env i{position:absolute;inset:0}
+.flap{background:#9c2249;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;animation:flap .9s .7s forwards;z-index:3}
+@keyframes flap{to{transform:rotateX(180deg);z-index:0}}
+.front{background:#8b1c41;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2}
+.note{position:absolute;inset:14px 18px;background:var(--cream);z-index:1;animation:rise 1s 1.6s forwards;font-size:3rem;padding-top:14px;font-style:normal}
+@keyframes rise{to{transform:translateY(-105px)}}
+#paper{display:none;width:min(520px,100%);background:linear-gradient(#fff8ec,#f8e3cf);color:var(--ink);border:1px solid var(--gold);border-radius:6px;padding:28px 22px;text-align:left;font:500 1.4rem/1.6 "Dancing Script",cursive;white-space:pre-wrap;box-shadow:0 0 50px #ff7fa555;animation:in 1s both;cursor:pointer}
+#next{display:none}
+#count{font-size:clamp(8rem,50vw,16rem);color:var(--gold);text-shadow:0 0 50px var(--rose);line-height:1}
+#count.tick{animation:tick 1s both}
+@keyframes tick{0%{transform:scale(2);opacity:0}30%{transform:scale(1);opacity:1}}
+.heart{font-size:8rem;line-height:1;filter:drop-shadow(0 0 30px var(--rose));animation:beat 1.3s infinite}
+@keyframes beat{15%,45%{transform:scale(1.15)}30%{transform:scale(1)}}
+.poem{font-size:clamp(1.4rem,6vw,2rem);line-height:1.5;white-space:pre-line}
+.poem b{display:block;font:700 3rem "Dancing Script",cursive;color:var(--rose)}
+#kissmsg{display:none;font:700 2rem/1.4 "Dancing Script",cursive;color:var(--gold);animation:in 1s both}
+.float{position:fixed;bottom:-50px;z-index:4;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){button,.heart,.float{animation:none}.float{display:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<button id="music" aria-pressed="false">🔇 Music off</button>
+
+<section id="s1" class="on">
+<h1>Before the new year begins… I have something special for you ❤️</h1>
+<button id="open">Open your surprise ✨</button>
+</section>
+
+<section id="s2">
+<div class="env" id="env" aria-hidden="true"><i class="note">💌</i><i class="front"></i><i class="flap"></i></div>
+<div id="paper" aria-live="off" title="Tap to show the whole letter"></div>
+<button id="next">Count down with me 🎇</button>
+</section>
+
+<section id="s3">
+<div id="count" aria-live="assertive"></div>
+<h2 id="hny" hidden>HAPPY NEW YEAR, MY LOVE! 🎆❤️</h2>
+<button id="more" hidden>One more thing ❤️</button>
+</section>
+
+<section id="s4">
+<div class="heart" aria-hidden="true">❤️</div>
+<p class="poem">365 new days.
+365 new chances to love you.
+And one person I want beside me through it all.
+<b>YOU. ❤️</b></p>
+<button id="kiss">One last kiss? 💋</button>
+<p id="kissmsg" role="status">Sending you the biggest kiss into 2027! 💋❤️</p>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id))};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* sky: stars, rising glow, fireworks */
+const c=$('sky'),x=c.getContext('2d');let W,H,sparks=[],rate=.012;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();
+const stars=Array.from({length:130},()=>[Math.random(),Math.random(),Math.random()*1.5+.3,Math.random()*6]);
+const colors=['#f0cb7a','#ff7fa5','#fff3e2','#d63a68'];
+function boom(px=W*(.15+Math.random()*.7),py=H*(.08+Math.random()*.4)){
+ const col=colors[Math.random()*4|0],heart=Math.random()<.3;
+ for(let i=0;i<60;i++){const a=i/60*6.283;let vx=Math.cos(a)*3,vy=Math.sin(a)*3;
+  if(heart){vx=16*Math.sin(a)**3/5;vy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/5}
+  else{const r=.4+Math.random()*.6;vx*=r;vy*=r}
+  sparks.push({x:px,y:py,vx,vy,l:1,col})}
+}
+function draw(t){
+ x.clearRect(0,0,W,H);
+ x.fillStyle='#fff';for(const[a,b,r,p]of stars){x.globalAlpha=.35+.35*Math.sin(t/700+p);x.fillRect(a*W,b*H,r,r)}
+ x.fillStyle='#f0cb7a';for(let i=0;i<25;i++){const s=stars[i];x.globalAlpha=.25;x.beginPath();x.arc(s[1]*W+Math.sin(t/1500+i)*20,H-((t/40*s[2]+s[0]*H)%H),s[2]*2,0,7);x.fill()}
+ if(!calm&&Math.random()<rate)boom();
+ sparks=sparks.filter(p=>p.l>0);
+ for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.025;p.l-=.012;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill()}
+ x.globalAlpha=1;requestAnimationFrame(draw)
+}
+requestAnimationFrame(draw);
+
+/* music: a soft music-box waltz made in the browser */
+let ac,timer,n=0,playing=false;
+const tune=[[262,330,392,523],[220,262,330,440],[175,220,262,349],[196,247,294,392]];
+function note(f,v,len){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
+function music(on){
+ playing=on;clearInterval(timer);
+ $('music').textContent=on?'🎵 Music on':'🔇 Music off';$('music').setAttribute('aria-pressed',on);
+ if(!on){ac&&ac.suspend();return}
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}
+ timer=setInterval(()=>{const ch=tune[(n/8|0)%4],i=n%8;note(ch[[0,1,2,3,2,1,2,1][i]]*2,.07,1.4);if(!i)note(ch[0]/2,.1,3);n++},420)
+}
+$('music').onclick=()=>music(!playing);
+
+/* letter */
+const letter=`My love,
+
+Another year is coming to an end, and honestly, one of the most beautiful things life has given me is you.
+
+“RABI YKHALiK W YA7FDK LIYA HASSOUNTI” ❤️🫶🏻
+
+Thank you for being part of my life. I hope this new year brings you happiness, success, peace, and everything your heart wishes for.
+
+And if I could make one wish for 2027, it would be to keep seeing that beautiful smile of yours.
+
+No matter what the year brings, I hope we keep choosing each other.
+
+Happy New Year, my princess. ❤️
+
+From your future husband (ان شاء الله),
+Louiii`;
+const chars=Array.from(letter);let k=0,typing;
+function done(){clearTimeout(typing);$('paper').textContent=letter;$('next').style.display='block'}
+function type(){
+ if(k>=chars.length)return done();
+ $('paper').textContent+=chars[k++];
+ const s=$('s2');if(s.scrollHeight-s.scrollTop-s.clientHeight<90)s.scrollTop=s.scrollHeight;
+ typing=setTimeout(type,chars[k-1]==='\n'?250:45)
+}
+$('paper').onclick=done;
+$('open').onclick=()=>{music(true);show('s2');boom();setTimeout(()=>{$('env').style.display='none';$('paper').style.display='block';type()},3000)};
+
+/* countdown */
+$('next').onclick=()=>{show('s3');rate=0;let i=3;
+ (function step(){const el=$('count');
+  if(i){el.textContent=i+'...';el.className='';void el.offsetWidth;el.className='tick';playing&&note(440+(3-i)*110,.15,.8);i--;setTimeout(step,1100)}
+  else{el.hidden=true;$('hny').hidden=false;rate=.09;for(let j=0;j<7;j++)setTimeout(boom,j*220);playing&&[523,659,784,1047].forEach(f=>note(f,.09,2.5));setTimeout(()=>$('more').hidden=false,3000)}
+ })()
+};
+$('more').onclick=()=>{rate=.02;show('s4')};
+
+/* kiss */
+$('kiss').onclick=()=>{
+ $('kissmsg').style.display='block';$('kissmsg').scrollIntoView({behavior:'smooth'});
+ for(let i=0;i<45;i++){const e=document.createElement('span');e.className='float';e.textContent=['💋','❤️','💕','💋'][i%4];e.style.cssText=`left:${Math.random()*92}%;font-size:${1.2+Math.random()*2}rem;animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()*1.5}s`;e.onanimationend=()=>e.remove();document.body.append(e)}
+ boom(W/2,H/3)
+};
+</script>
+</body>
+</html>
